@@ -15,7 +15,7 @@ La variable FACEEMOTION_MODEL_ID permet de choisir un autre modèle compatible a
     pip install -r requirements.txt
     uvicorn app.main:app --reload
 
-L’API expose POST /predict avec un champ multipart file. La réponse contient l’étiquette la plus probable et les scores de toutes les catégories. GET /health vérifie que l’API répond.
+L’API expose POST /predict avec un champ multipart file pour une image, et POST /predict/batch avec le champ files pour une série de 1 à 10 images. Les fichiers sont décodés comme de vraies images et limités à 10 Mo chacun. Les visages détectés sont renvoyés avec leur zone, un indicateur de visibilité et, si le cadrage est suffisant, l’expression prédite et les scores. Une image invalide dans un lot n’empêche pas l’analyse des autres. GET /health vérifie que l’API répond.
 
 Pour lancer l’interface Gradio :
 
