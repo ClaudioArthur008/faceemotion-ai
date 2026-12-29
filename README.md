@@ -25,6 +25,15 @@ Pour lancer l’interface Gradio :
 
 SmallFERNet est la piste CNN personnalisée, séparée du modèle ViT utilisé actuellement par l’application. L’entraînement sur FER2013 et l’évaluation indépendante pourront être ajoutés dans training/ et evaluation/. Les poids destinés à cette variante seront sauvegardés dans models/fer_cnn.pth.
 
+## Dataset FER2013
+
+Le dataset est téléchargé avec KaggleHub dans `data/raw/fer2013/`. Cette copie locale reste ignorée par Git.
+
+    pip install -r requirements-data.txt
+    python scripts/download_fer2013.py
+
+Le script affiche d’abord le chemin du cache KaggleHub, puis copie le dataset dans le dépôt. Il s’arrête si `data/raw/fer2013/` existe déjà afin de préserver les fichiers locaux.
+
 ## Déploiement
 
 app.py est le point d’entrée Gradio pour Hugging Face Spaces. Le fichier Dockerfile peut servir au déploiement de l’API FastAPI.
