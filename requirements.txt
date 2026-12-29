@@ -1,0 +1,11 @@
+torch
+transformers
+accelerate
+pillow
+numpy
+fastapi
+uvicorn[standard]
+python-multipart
+gradio
+opencv-python-headless
+scikit-learn
