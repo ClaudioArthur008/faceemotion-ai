@@ -1,16 +1,21 @@
 from functools import lru_cache
+from typing import cast
 
 import torch
 from PIL import Image
-from transformers import AutoImageProcessor, AutoModelForImageClassification
+from transformers import (
+    AutoImageProcessor,
+    AutoModelForImageClassification,
+    BaseImageProcessor,
+)
 
 from app.core.config import MODEL_ID
 
 
 @lru_cache(maxsize=1)
 def load_model():
-    """Load the configured Hugging Face image classifier once per process."""
-    processor = AutoImageProcessor.from_pretrained(MODEL_ID)
+    """Chargement du modèle et du processeur d'images à partir de Hugging Face."""
+    processor = cast(BaseImageProcessor, AutoImageProcessor.from_pretrained(MODEL_ID))
     model = AutoModelForImageClassification.from_pretrained(MODEL_ID)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     model.to(device)
@@ -18,8 +23,12 @@ def load_model():
     return processor, model, device
 
 
+# ZeroGPU expects CUDA-capable models to be placed once during process startup.
+load_model()
+
+
 def predict(image: Image.Image) -> dict[str, float]:
-    """Return the model's confidence for each expression label."""
+    """Prédiction de la classe d'une image donnée en utilisant le modèle pré-entraîné."""
     processor, model, device = load_model()
     image = image.convert("RGB")
     inputs = processor(images=image, return_tensors="pt")

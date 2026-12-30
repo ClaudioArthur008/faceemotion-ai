@@ -1,3 +1,14 @@
+---
+title: FaceEmotion AI
+emoji: 🎭
+colorFrom: indigo
+colorTo: blue
+sdk: gradio
+sdk_version: 6.15.1
+python_version: 3.12.12
+app_file: app.py
+---
+
 # FaceEmotion AI
 
 Pipeline de classification d’expressions faciales avec une API FastAPI et une interface Gradio compatible avec Hugging Face Spaces.
