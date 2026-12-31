@@ -1,12 +1,10 @@
-"""Download FER2013 from KaggleHub into the local, git-ignored data folder."""
-
 from pathlib import Path
 import shutil
 import tempfile
 
 import kagglehub
 
-
+# Les données de FER2013
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 RAW_DATA_DIR = PROJECT_ROOT / "data" / "raw"
 DATASET_DIR = RAW_DATA_DIR / "fer2013"

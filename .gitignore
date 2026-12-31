@@ -8,3 +8,8 @@ data/raw/*
 data/processed/*
 models/*.pth
 models/*.pt
+models/*.tmp
+models/*.history.json
+reports/
+mlruns/
+mlflow.db*

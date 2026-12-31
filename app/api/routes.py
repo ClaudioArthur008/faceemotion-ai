@@ -2,6 +2,7 @@ from fastapi import FastAPI, File, HTTPException, UploadFile
 from PIL import Image, ImageOps, UnidentifiedImageError
 
 from app.inference.pipeline import analyze_image
+from app.core.monitoring import snapshot
 
 MAX_FILES = 10
 MAX_BYTES = 10 * 1024 * 1024  # 10 Mo par image
@@ -21,6 +22,11 @@ def read_image(file: UploadFile) -> Image.Image:
 @app.get("/health")
 def health():
     return {"status": "ok"}
+
+
+@app.get("/metrics")
+def metrics():
+    return snapshot()
 
 
 @app.post("/predict")

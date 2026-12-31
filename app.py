@@ -8,6 +8,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageOps, UnidentifiedImageError
 
 from app.detection.live_detection import build_live
 from app.inference.pipeline import analyze_image
+from app.core.config import CNN_PATH, MODEL_ID
 
 
 # ============================================================
@@ -15,7 +16,7 @@ from app.inference.pipeline import analyze_image
 # ============================================================
 
 APP_NAME = "FaceEmotion AI"
-MODEL = "trpakov/vit-face-expression"
+MODEL = "SmallFERNet" if CNN_PATH else MODEL_ID
 MAX_UPLOADS = 10
 MAX_IMAGE_BYTES = 10 * 1024 * 1024
 
