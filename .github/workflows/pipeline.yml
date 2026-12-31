@@ -36,7 +36,7 @@ jobs:
       - name: Publish app to Hugging Face Space
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
-          HF_SPACE_ID: ${{ vars.HF_SPACE_ID || 'ClaudioArthur008/faceemotion-ai' }}
+          HF_SPACE_ID: ${{ vars.HF_SPACE_ID || 'Claudio008/faceemotion-ai' }}
         run: |
           python - <<'PY'
           import os
@@ -46,7 +46,11 @@ jobs:
               raise SystemExit('Configure the HF_TOKEN repository secret first.')
           HfApi(token=os.environ['HF_TOKEN']).upload_folder(
               repo_id=os.environ['HF_SPACE_ID'], repo_type='space', folder_path='.',
-              allow_patterns=['app/**', 'app.py', 'requirements.txt', 'README.md'],
+              allow_patterns=[
+                  'app/**', 'app.py', 'requirements*.txt', 'README.md', 'Dockerfile',
+                  'training/**', 'evaluation/**', 'monitoring/**', 'scripts/**', 'docs/**',
+                  'models/fer_cnn.pth', 'models/fer_cnn.history.json', 'reports/*.json',
+              ],
               ignore_patterns=['**/__pycache__/**', '**/*.pyc'],
               commit_message='Deploy FaceEmotion AI from GitHub',
           )

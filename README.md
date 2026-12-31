@@ -62,7 +62,7 @@ $env:FACEEMOTION_CNN_PATH = "models/fer_cnn.pth"
 python app.py
 ```
 
-Retire cette variable avec `Remove-Item Env:FACEEMOTION_CNN_PATH` pour revenir au ViT. Les poids locaux ne sont pas envoyés au Space par le workflow.
+Retire cette variable avec `Remove-Item Env:FACEEMOTION_CNN_PATH` pour revenir au ViT. Le checkpoint fourni est publié avec le projet. Le ViT reste utilisé par défaut.
 
 ## Suivi des expériences
 
